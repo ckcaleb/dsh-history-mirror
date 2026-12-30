@@ -1,0 +1,4 @@
+- insert:
+    - id: history-mirror
+      name: dsh-history-mirror
+      config: {}

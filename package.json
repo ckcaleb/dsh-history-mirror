@@ -1,0 +1,104 @@
+{
+  "name": "dsh-history-mirror",
+  "version": "0.1.0",
+  "description": "Cross-device history and configuration mirror for DSH: read-only history, conversation migration, user skills and MCP server configs through a private Git repository.",
+  "license": "MIT",
+  "author": "ckcaleb",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "history",
+    "sync",
+    "session",
+    "skills",
+    "mcp"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ckcaleb/dsh-history-mirror.git"
+  },
+  "homepage": "https://github.com/ckcaleb/dsh-history-mirror#readme",
+  "bugs": {
+    "url": "https://github.com/ckcaleb/dsh-history-mirror/issues"
+  },
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "files": [
+    "lib",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "docs",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=22.19",
+    "dsh": ">=0.3.0-rc.2 <0.4.0-0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  },
+  "dshGo": {
+    "v": 1,
+    "title": {
+      "zh": "历史镜像",
+      "en": "History mirror"
+    },
+    "icon": "history",
+    "contributes": {
+    "panels": [
+      {
+        "id": "history-mirror",
+          "title": {
+            "zh": "历史镜像",
+            "en": "History mirror"
+          },
+          "icon": "history",
+          "placement": [
+            "session.tab",
+            "chat.panel",
+            "features"
+          ],
+        "presentation": "sheet"
+      }
+    ],
+    "composer.actions": [
+      {
+        "id": "open-history-mirror",
+        "label": {
+          "zh": "历史镜像",
+          "en": "Mirror"
+        },
+        "icon": "history",
+        "effect": {
+          "type": "open",
+          "page": "panel:history-mirror"
+        }
+      }
+    ]
+  }
+}
+}

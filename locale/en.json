@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "History mirror",
+    "description": "Share conversation history, user skills and MCP server configs across devices through a private Git repository. Open History mirror in the sidebar to publish this device, update from other devices, read conversations, migrate conversations to this device, or copy a user skill or MCP server config. Private repositories only; published sessions include their full logs and may contain sensitive data."
+  }
+}
